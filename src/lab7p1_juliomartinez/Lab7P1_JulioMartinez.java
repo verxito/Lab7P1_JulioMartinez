@@ -33,7 +33,7 @@ public class Lab7P1_JulioMartinez {
         System.out.println("--MENU--");
         System.out.println("1. Overhiped 6");
         System.out.println("2. Monstruos de U");
-        System.out.println("3. ");
+        System.out.println("3. Rotando de chamba");
         System.out.println("4. Salir");
         System.out.print("Ingrese lo que desea hacer: ");
         int op = leer.nextInt();
@@ -136,7 +136,7 @@ public class Lab7P1_JulioMartinez {
         return m;
     }
     
-    public static int sumaZ(int [][] matrix){
+    public static int sumaZ(int[][] matrix){
         int total = 0;
         for (int i = 0; i < matrix.length; i++){
             for (int j = 0; j < matrix[i].length; j++){
