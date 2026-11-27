@@ -10,18 +10,20 @@ public class Lab7P1_JulioMartinez {
             switch (op){
                 case 1:{
                     ejercicio1();
+                    break;
                 }
                 case 2:{
-                    
+                    break; 
                 }
                 
                 case 3:{
-                    
+                    break;
                 }
                 
                 default:
                     System.out.println("Ese numero no esta");
             }
+            op = menu();
         }
     }
     
@@ -58,11 +60,7 @@ public class Lab7P1_JulioMartinez {
             max = leer.nextInt();
         }
         
-        int [] [] mat = new int [tam][tam];
-        mat = genMatriz(min, max, tam);
-        PrintMatriz(mat);
-        System.out.printf("Suma en Z: %d%n", sumaZ(mat));
-          
+        System.out.printf("Resultado final: %d%n%n", OperacionZ(min,max,tam));     
     }
     
     public static int [] [] genMatriz(int min, int max, int tam){
@@ -79,19 +77,39 @@ public class Lab7P1_JulioMartinez {
         int total = 0;
         for (int i = 0; i < matrix.length; i++){
             for (int j = 0; j < matrix[i].length; j++){
-                if (i == 0 && j != matrix.length -2){
-                    total += matrix[i][j];
-                    System.out.println("HOLA1");
-                }
-                else if (i == matrix.length - 1 && j != 0){
+                if (i == 0){
                     total += matrix[i][j];
                 }
-                else if(i+j == matrix.length - 1){
+                if (i == matrix.length - 1){
                     total += matrix[i][j];
-                    System.out.println("HOLA");
+                }
+                if(i+j == matrix.length - 1 && i != 0 && i != matrix.length-1){
+                    total += matrix[i][j];
                 }
             }
         }
+        return total;
+    }
+    
+    public static int sumaDiag(int[][] matrix){
+        int total = 0;
+        for (int i = 0; i < matrix.length; i++){
+            for (int j = 0; j < matrix[i].length; j++){
+                if (i == j){
+                    total += matrix[i][j];
+                }
+            }
+        }
+        return total;
+    }
+    
+    public static int OperacionZ(int min, int max, int tam){
+        int [] [] mat = new int [tam][tam];
+        mat = genMatriz(min, max, tam);
+        PrintMatriz(mat);
+        System.out.printf("Suma en Z: %d%n", sumaZ(mat));
+        System.out.printf("Suma de la diagonal inversa: %d%n", sumaDiag(mat));
+        int total = sumaZ(mat)*sumaDiag(mat);
         return total;
     }
     
@@ -103,5 +121,7 @@ public class Lab7P1_JulioMartinez {
             System.out.println();
         }
     }
+    
+    
     
 }
